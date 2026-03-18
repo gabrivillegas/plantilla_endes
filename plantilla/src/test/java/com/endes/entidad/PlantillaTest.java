@@ -36,4 +36,17 @@ class PlantillaTest {
         // Verificar el mensaje de la excepción
         assertEquals("El empleado con DNI 11111111H ya está contratado", ex.getMessage());
     }
+    
+    @Test
+    void testContratarEmpleado(Empleado empleado) {
+		Empleado comercial = new Comercial("12345678A", "Juan", "Pérez", 1500.0, 5000.0);
+		
+		assertDoesNotThrow(() -> plantilla.contratarEmpleado(comercial));
+	}
+    
+    @Test
+    void testGetEmpleadorPorNombre() {
+    	Empleado comercial = new Comercial("12345678A", "Juan", "Pérez", 1500.0, 5000.0);
+    	assertEquals("Juan", plantilla.getEmpleadosPorNombre("Juan"));
+    }
 }
